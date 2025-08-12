@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - Centre for Cognitive and Affective Neuroscience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1B365D;
+            --secondary-color: #45A29E;
+            --accent-color: #FF6B6B;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --text-dark: #2C3E50;
+            --text-light: #ffffff;
+            --gray-light: #F8F9FA;
+            --gray-medium: #E9ECEF;
+            --gray-dark: #6C757D;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="research" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.1"/><path d="M10,10 L40,40 M40,10 L10,40" stroke="%23ffffff" stroke-width="0.5" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23research)"/></svg>') repeat;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .header .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .research-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            color: var(--accent-color);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            background: var(--text-light);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tabs .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 20px 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            color: var(--primary-color);
+            background: var(--gray-light);
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+            background: var(--text-light);
+        }
+
+        .content-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .content-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .overview-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Research Themes Grid */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .theme-card {
+            background: var(--text-light);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .theme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .theme-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .theme-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-card .icon {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+
+        .theme-card p {
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        /* Methods Section */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .method-item {
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--gray-medium) 100%);
+            padding: 30px 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .method-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+            border-color: var(--accent-color);
+        }
+
+        .method-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .method-item:hover h4 {
+            color: var(--text-light);
+        }
+
+        .method-item .method-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .method-item:hover .method-icon {
+            color: var(--text-light);
+        }
+
+        /* Projects Section */
+        .projects-container {
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--text-light);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--accent-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .project-card .project-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        .project-card p {
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .project-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--success-color);
+            color: var(--text-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Collaboration Section */
+        .collaboration-info {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collaboration-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="80" cy="80" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="50" r="3" fill="%23ffffff" opacity="0.15"/></svg>') repeat;
+        }
+
+        .collaboration-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .collaboration-info p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .research-icon {
+            animation: pulse 3s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .tab-button {
+                padding: 15px 15px;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .methods-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .project-card {
+                padding: 25px;
+            }
+
+            .collaboration-info {
+                padding: 30px 25px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="research-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h1>Research</h1>
+                <p class="subtitle">Advancing scientific understanding of mind, brain, and behavior across diverse African contexts</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <div class="container">
+            <button class="tab-button active" onclick="showTab('overview')">Overview</button>
+            <button class="tab-button" onclick="showTab('themes')">Research Themes</button>
+            <button class="tab-button" onclick="showTab('methods')">Methods & Facilities</button>
+            <button class="tab-button" onclick="showTab('projects')">Current Projects</button>
+            <button class="tab-button" onclick="showTab('collaboration')">Collaboration</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Overview Tab -->
+            <div id="overview" class="content-section active">
+                <h2 class="section-title">Research Overview</h2>
+                <p class="overview-text">
+                    The Center for Cognitive and Affective Neuroscience in Africa (CCAN-Africa) advances scientific understanding of mind, brain, and behavior across diverse African contexts. We investigate how cognitive processes (attention, memory, executive functions, language) and affective processes (emotion, motivation, stress regulation) develop, interact, and respond to environments—including classrooms, families, workplaces, and digital ecosystems. Our work translates neuroscience into real-world impact for education, health, and inclusion.
+                </p>
+            </div>
+
+            <!-- Research Themes Tab -->
+            <div id="themes" class="content-section">
+                <h2 class="section-title">Research Themes</h2>
+                <div class="themes-grid">
+                    <div class="theme-card">
+                        <h3><i class="fas fa-child icon"></i>Neurodevelopment and Learning</h3>
+                        <p>Brain–behavior pathways in infancy, childhood, and adolescence; predictors of literacy, numeracy, and self-regulation; school-based interventions.</p>
+                    </div>
+                    
+                    <div class="theme-card">
+                        <h3><i class="fas fa-heart icon"></i>Affective Neuroscience & Wellbeing</h3>
+                        <p>Emotion regulation, stress, resilience, and socio-emotional processing across the lifespan; trauma-informed approaches.</p>
+                    </div>
+                    
+                    <div class="theme-card">
+                        <h3><i class="fas fa-users icon"></i>Neurodiversity & Inclusion</h3>
+                        <p>ADHD, autism, dyslexia, Developmental Coordination Disorder, and sensory processing differences; accessible assessment; strengths-based interventions; inclusive technologies.</p>
+                    </div>
+                    
+                    <div class="theme-card">
+                        <h3><i class="fas fa-laptop-code icon"></i>Digital Brain & Behavior</h3>
+                        <p>Screen use, digital wellbeing, cyber-cognition; AI- and VR-assisted assessment and training; human–computer interaction in learning and health.</p>
+                    </div>
+                    
+                    <div class="theme-card">
+                        <h3><i class="fas fa-globe-africa icon"></i>Context, Culture & Brain</h3>
+                        <p>Cultural neuroscience in multilingual, low- and middle-income settings; poverty, adversity, and protective factors; caregiver–child dynamics.</p>
+                    </div>
+                    
+                    <div class="theme-card">
+                        <h3><i class="fas fa-cogs icon"></i>Translational & Precision Approaches</h3>
+                        <p>Co-created, scalable interventions; implementation science; data-driven personalization using machine learning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Methods & Facilities Tab -->
+            <div id="methods" class="content-section">
+                <h2 class="section-title">Methods & Facilities</h2>
+                <div class="methods-grid">
+                    <div class="method-item">
+                        <div class="method-icon"><i class="fas fa-wave-square"></i></div>
+                        <h4>Neurophysiology</h4>
+                        <p>High-density EEG/ERP, mobile EEG, psychophysiology (ECG, EDA), eye-tracking</p>
+                    </div>
+                    
+                    <div class="method-item">
+                        <div class="method-icon"><i class="fas fa-brain"></i></div>
+                        <h4>Imaging Partnerships</h4>
+                        <p>MRI/fMRI, fNIRS (including infant-friendly protocols) via collaborating hospitals and universities</p>
+                    </div>
+                    
+                    <div class="method-item">
+                        <div class="method-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <h4>Behavioral & Cognitive Assessment</h4>
+                        <p>Computerized tasks, standardized tests, classroom observations, ecological momentary assessment</p>
+                    </div>
+                    
+                    <div class="method-item">
+                        <div class="method-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Digital Platforms</h4>
+                        <p>Mobile apps for cognitive screening and training; VR/AR for attention, emotion regulation, and social cognition</p>
+                    </div>
+                    
+                    <div class="method-item">
+                        <div class="method-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Data Science</h4>
+                        <p>Multimodal fusion (EEG + behavior + context), predictive modeling, reproducible pipelines, FAIR/open-science practices</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Projects Tab -->
+            <div id="projects" class="content-section">
+                <h2 class="section-title">Current and Flagship Projects</h2>
+                <div class="projects-container">
+                    <div class="project-card">
+                        <div class="project-status">Active</div>
+                        <h3><i class="fas fa-child project-icon"></i>Child Functioning Studies (0–12 years)</h3>
+                        <p>Longitudinal cohorts linking neural markers (N2, P3, ERN), executive functions, and classroom outcomes; caregiver–child interaction and emotional safety. Stress, Adversity, and Neurodevelopment: Biomarkers (HRV, EDA), epigenetic indicators (e.g., DNA methylation), and context mapping (home/school resources).</p>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-status">Flagship</div>
+                        <h3><i class="fas fa-user-md project-icon"></i>NEPAS - Neurocognitive Enhancement for Psychological and Adaptive Support</h3>
+                        <p>NEPAS is a multidisciplinary program designed to strengthen cognitive, emotional, and adaptive functioning across the lifespan, with a focus on neurodivergent individuals and those experiencing cognitive, emotional, or behavioral challenges. The program integrates cognitive neuroscience, digital health innovations, and psychosocial interventions to promote self-reliance, wellbeing, and inclusion.</p>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-status">International</div>
+                        <h3><i class="fas fa-digital-tachograph project-icon"></i>AAN-DI - Digital Transformation for Neurodiversity Inclusion</h3>
+                        <p>Co-designed tools for assessment, accommodation, and skills training; educator and employer upskilling for inclusive practices across Africa and Asia.</p>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-status">Ongoing</div>
+                        <h3><i class="fas fa-user-friends project-icon"></i>Lifespan Cognitive Health</h3>
+                        <p>Adult and caregiver cognition, anxiety, and occupational functioning; scalable mental health screening and supports.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px; padding: 30px; background: var(--gray-light); border-radius: 15px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px; font-family: 'Playfair Display', serif;"><i class="fas fa-users" style="margin-right: 10px; color: var(--accent-color);"></i>Participants & Communities</h3>
+                    <p style="line-height: 1.8; font-size: 1.1rem;">We work with infants, children, adolescents, university students, and adults (including educators and caregivers) across urban and rural settings. All studies prioritize accessibility, linguistic diversity, and culturally responsive procedures. Community partners co-create goals, measures, and interventions.</p>
+                </div>
+            </div>
+
+            <!-- Collaboration Tab -->
+            <div id="collaboration" class="content-section">
+                <h2 class="section-title">Collaboration Network</h2>
+                <div class="collaboration-info">
+                    <h3><i class="fas fa-handshake" style="margin-right: 15px;"></i>Global Partnerships</h3>
+                    <p>CCAN-Africa partners with universities, hospitals, schools, NGOs, ministries, and industry innovators across Africa and globally. We welcome collaboration on multi-site trials, data sharing, training, and technology transfer.</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px;">
+                    <div style="background: var(--text-light); padding: 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary-color);">
+                        <i class="fas fa-university" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Universities</h4>
+                        <p>Academic partnerships for research and training</p>
+                    </div>
+                    
+                    <div style="background: var(--text-light); padding: 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary-color);">
+                        <i class="fas fa-hospital" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Healthcare</h4>
+                        <p>Clinical collaborations and health interventions</p>
+                    </div>
+                    
+                    <div style="background: var(--text-light); padding: 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary-color);">
+                        <i class="fas fa-school" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Education</h4>
+                        <p>School-based research and educational innovations</p>
+                    </div>
+                    
+                    <div style="background: var(--text-light); padding: 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary-color);">
+                        <i class="fas fa-industry" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">Industry</h4>
+                        <p>Technology development and innovation partnerships</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected content section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top of content
+            document.querySelector('.main-content').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Progress bar functionality
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and items
+        document.querySelectorAll('.theme-card, .method-item, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add loading animation to tab switches
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.innerHTML = '<span class="loading"></span>';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 300);
+            });
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.borderLeftWidth = '8px';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.borderLeftWidth = '6px';
+            });
+        });
+    </script>
+</body>
+</html>
